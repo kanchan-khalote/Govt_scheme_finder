@@ -53,7 +53,7 @@ export default function Profile() {
           occupation: p.occupation ?? '',
         });
       })
-      .catch(() => setMessage({ type: 'error', text: 'unable to load this page' }))
+      .catch(() => setMessage({ type: 'error', text: 'Profile load nahi ho payi' }))
       .finally(() => setLoading(false));
   }, []);
 
@@ -75,9 +75,9 @@ export default function Profile() {
 
     try {
       await api.put('/users/profile', payload);
-      setMessage({ type: 'success', text: 'Profile saved' });
+      setMessage({ type: 'success', text: 'Profile save ho gayi' });
     } catch (err) {
-      setMessage({ type: 'error', text: err.response?.data?.message || 'Unable to save' });
+      setMessage({ type: 'error', text: err.response?.data?.message || 'Save nahi ho paya' });
     } finally {
       setSaving(false);
     }
@@ -111,7 +111,7 @@ export default function Profile() {
       )}
 
       <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
-        <Field label="Age (year)">
+        <Field label="Age (saal)">
           <input type="number" name="age" min="0" max="120" value={form.age}
             onChange={onChange} className={inputCls} />
         </Field>
@@ -130,7 +130,7 @@ export default function Profile() {
           </select>
         </Field>
 
-        <Field label="Annual income of your family(Rs)" hint="Poore parivaar ki saal bhar ki kul income">
+        <Field label="Family ki saalana income (Rs)" hint="Poore parivaar ki saal bhar ki kul income">
           <input type="number" name="annualIncome" min="0" value={form.annualIncome}
             onChange={onChange} className={inputCls} />
         </Field>
@@ -153,7 +153,7 @@ export default function Profile() {
           <button type="submit" disabled={saving}
             className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-600 py-2.5 font-medium text-white transition hover:bg-brand-700 disabled:opacity-60">
             {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
-            {saving ? 'Saving...' : 'save your profile'}
+            {saving ? 'Saving...' : 'Profile save karein'}
           </button>
         </div>
       </form>

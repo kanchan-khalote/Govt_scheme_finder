@@ -29,7 +29,7 @@ export default function Signup() {
   };
 
   return (
-    <AuthLayout title="Create account" subtitle="Free account banayein aur apni schemes dhundhein">
+    <AuthLayout title="Create account" subtitle="Create a free account">
       <form onSubmit={onSubmit} className="space-y-4">
         {error && (
           <p className="flex items-center gap-2 rounded-lg bg-red-50 p-2.5 text-sm text-red-700">
@@ -37,11 +37,11 @@ export default function Signup() {
           </p>
         )}
 
-        <IconInput icon={User} type="text" name="name" placeholder="Name" required
+        <IconInput icon={User} type="text" name="name" autoComplete="name" placeholder="Name" required
           value={form.name} onChange={onChange} />
-        <IconInput icon={Mail} type="email" name="email" placeholder="Email" required
+        <IconInput icon={Mail} type="email" name="email"  autoComplete="email" placeholder="Email" required
           value={form.email} onChange={onChange} />
-        <IconInput icon={Lock} type="password" name="password" placeholder="Password (min 6 characters)"
+        <IconInput icon={Lock} type="password" name="password"  autoComplete="password" placeholder="Password (min 6 characters)"
           required minLength={6} value={form.password} onChange={onChange} />
 
         <button type="submit" disabled={loading}
@@ -51,8 +51,8 @@ export default function Signup() {
         </button>
 
         <p className="text-center text-sm text-slate-600">
-          Pehle se account hai?{' '}
-          <Link to="/login" className="font-medium text-brand-700 hover:underline">Login karein</Link>
+          Already have an account?{' '}
+          <Link to="/login" className="font-medium text-brand-700 hover:underline">Login</Link>
         </p>
       </form>
     </AuthLayout>

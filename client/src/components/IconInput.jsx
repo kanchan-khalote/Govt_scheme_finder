@@ -9,3 +9,4 @@ export default function IconInput({ icon: Icon, ...props }) {
     </div>
   );
 }
+

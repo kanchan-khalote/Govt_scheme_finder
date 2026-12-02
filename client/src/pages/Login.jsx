@@ -29,7 +29,7 @@ export default function Login() {
   };
 
   return (
-    <AuthLayout title="Welcome back" subtitle="Apne account mein login karein">
+    <AuthLayout title="Welcome back" subtitle="Log in to your account">
       <form onSubmit={onSubmit} className="space-y-4">
         {error && (
           <p className="flex items-center gap-2 rounded-lg bg-red-50 p-2.5 text-sm text-red-700">
@@ -37,9 +37,9 @@ export default function Login() {
           </p>
         )}
 
-        <IconInput icon={Mail} type="email" name="email" placeholder="Email" required
+        <IconInput icon={Mail} type="email" name="email" autoComplete="email" placeholder="Email" required
           value={form.email} onChange={onChange} />
-        <IconInput icon={Lock} type="password" name="password" placeholder="Password" required
+        <IconInput icon={Lock} type="password" name="password" autoComplete="current-password" placeholder="Password" required
           value={form.password} onChange={onChange} />
 
         <button type="submit" disabled={loading}
@@ -49,9 +49,10 @@ export default function Login() {
         </button>
 
         <p className="text-center text-sm text-slate-600">
-          Naya account?{' '}
-          <Link to="/signup" className="font-medium text-brand-700 hover:underline">Signup karein</Link>
+          New user?{' '}
+          <Link to="/signup" className="font-medium text-brand-700 hover:underline">Signup</Link>
         </p>
+        
       </form>
     </AuthLayout>
   );
